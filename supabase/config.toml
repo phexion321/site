@@ -1,0 +1,4 @@
+project_id = "mmu-fst-class-portal"
+
+[functions.student-auth]
+verify_jwt = false

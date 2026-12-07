@@ -1,0 +1,199 @@
+{
+  "announcements": [],
+  "events": [],
+  "deadlines": [],
+  "resources": [
+    {
+      "title": "Official MMU programme information",
+      "description": "Official programme overview. The page provided programme information but no downloadable curriculum PDF when checked; this is a reference page, not a curriculum document.",
+      "category": "Programme reference",
+      "url": "https://www.mmu.ac.ke/bachelor-of-science-in-analytical-chemistry/",
+      "linkLabel": "Open MMU programme page ↗",
+      "courseId": "analytical-chemistry"
+    },
+    {
+      "title": "Chemistry 2e — OpenStax PDF",
+      "description": "Open general-chemistry textbook supporting analytical chemistry foundations. OpenStax, Rice University; CC BY-NC-SA 4.0. Non-commercial reuse requires attribution and the same license for adaptations. The full PDF is hosted by OpenStax.",
+      "category": "Open textbook PDF",
+      "url": "https://assets.openstax.org/oscms-prodcms/media/documents/chemistry-2e_-_WEB.pdf",
+      "linkLabel": "Open official PDF ↗",
+      "courseId": "analytical-chemistry"
+    },
+    {
+      "title": "Official MMU programme information",
+      "description": "Official programme overview. The page provided programme information but no downloadable curriculum PDF when checked; this is a reference page, not a curriculum document.",
+      "category": "Programme reference",
+      "url": "https://www.mmu.ac.ke/bachelor-of-science-in-in-industrial-chemistry/",
+      "linkLabel": "Open MMU programme page ↗",
+      "courseId": "industrial-chemistry"
+    },
+    {
+      "title": "Chemistry 2e — OpenStax PDF",
+      "description": "Open general-chemistry textbook for industrial chemistry foundations. OpenStax, Rice University; CC BY-NC-SA 4.0. Non-commercial reuse requires attribution and the same license for adaptations. The full PDF is hosted by OpenStax.",
+      "category": "Open textbook PDF",
+      "url": "https://assets.openstax.org/oscms-prodcms/media/documents/chemistry-2e_-_WEB.pdf",
+      "linkLabel": "Open official PDF ↗",
+      "courseId": "industrial-chemistry"
+    },
+    {
+      "title": "Official MMU programme information",
+      "description": "Official programme overview. The page provided programme information but no downloadable curriculum PDF when checked; this is a reference page, not a curriculum document.",
+      "category": "Programme reference",
+      "url": "https://www.mmu.ac.ke/bachelor-of-science-in-mathematics-and-computer-science-2/",
+      "linkLabel": "Open MMU programme page ↗",
+      "courseId": "mathematics-computer-science"
+    },
+    {
+      "title": "Calculus Volume 1 — OpenStax PDF",
+      "description": "Open calculus textbook. OpenStax, Rice University; CC BY-NC-SA 4.0. Non-commercial reuse requires attribution and the same license for adaptations. The full PDF is hosted by OpenStax.",
+      "category": "Open textbook PDF",
+      "url": "https://assets.openstax.org/oscms-prodcms/media/documents/calculus-volume-1_-_WEB.pdf",
+      "linkLabel": "Open official PDF ↗",
+      "courseId": "mathematics-computer-science"
+    },
+    {
+      "title": "Introduction to Computer Science — OpenStax PDF",
+      "description": "Open computer-science textbook. OpenStax, Rice University; CC BY-NC-SA 4.0. Non-commercial reuse requires attribution and the same license for adaptations. The full PDF is hosted by OpenStax.",
+      "category": "Open textbook PDF",
+      "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Introduction_To_Computer_Science_-_WEB.pdf",
+      "linkLabel": "Open official PDF ↗",
+      "courseId": "mathematics-computer-science"
+    },
+    {
+      "title": "Introduction to Python Programming — OpenStax PDF",
+      "description": "Downloaded OpenStax textbook for programming study. Copyright Rice University, OpenStax; CC BY-NC-SA 4.0. Non-commercial reuse requires attribution and the same license for adaptations.",
+      "category": "Open textbook PDF",
+      "url": "assets/resources/openstax-introduction-to-python-programming.pdf",
+      "linkLabel": "Download PDF ↓",
+      "courseId": "mathematics-computer-science"
+    },
+    {
+      "title": "Official MMU programme information",
+      "description": "Official programme overview. The page provided programme information but no downloadable curriculum PDF when checked; this is a reference page, not a curriculum document.",
+      "category": "Programme reference",
+      "url": "https://www.mmu.ac.ke/bachelor-of-science-in-applied-physics-and-computer-science/",
+      "linkLabel": "Open MMU programme page ↗",
+      "courseId": "applied-physics-computer-science"
+    },
+    {
+      "title": "University Physics Volume 1 — OpenStax PDF",
+      "description": "Open calculus-based physics textbook. OpenStax, Rice University; CC BY-NC-SA 4.0. Non-commercial reuse requires attribution and the same license for adaptations. The full PDF is hosted by OpenStax.",
+      "category": "Open textbook PDF",
+      "url": "https://assets.openstax.org/oscms-prodcms/media/documents/university-physics-volume-1_-_WEB.pdf",
+      "linkLabel": "Open official PDF ↗",
+      "courseId": "applied-physics-computer-science"
+    },
+    {
+      "title": "Introduction to Computer Science — OpenStax PDF",
+      "description": "Open computer-science textbook. OpenStax, Rice University; CC BY-NC-SA 4.0. Non-commercial reuse requires attribution and the same license for adaptations. The full PDF is hosted by OpenStax.",
+      "category": "Open textbook PDF",
+      "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Introduction_To_Computer_Science_-_WEB.pdf",
+      "linkLabel": "Open official PDF ↗",
+      "courseId": "applied-physics-computer-science"
+    },
+    {
+      "title": "Introduction to Python Programming — OpenStax PDF",
+      "description": "Downloaded OpenStax textbook for programming study. Copyright Rice University, OpenStax; CC BY-NC-SA 4.0. Non-commercial reuse requires attribution and the same license for adaptations.",
+      "category": "Open textbook PDF",
+      "url": "assets/resources/openstax-introduction-to-python-programming.pdf",
+      "linkLabel": "Download PDF ↓",
+      "courseId": "applied-physics-computer-science"
+    },
+    {
+      "title": "Official MMU programme information",
+      "description": "Official programme overview. The page provided programme information but no downloadable curriculum PDF when checked; this is a reference page, not a curriculum document.",
+      "category": "Programme reference",
+      "url": "https://www.mmu.ac.ke/bachelor-of-science-in-applied-optics-and-lasers/",
+      "linkLabel": "Open MMU programme page ↗",
+      "courseId": "applied-optics-lasers"
+    },
+    {
+      "title": "Course Organization and Introduction to Optics — MIT OCW PDF",
+      "description": "Lecture 1 slides from MIT OpenCourseWare, 2.71 Optics (Spring 2009). MIT OpenCourseWare; CC BY-NC-SA 4.0. Non-commercial reuse requires attribution and the same license for adaptations.",
+      "category": "Lecture notes PDF",
+      "url": "assets/resources/mit-optics-lecture-01-introduction-to-optics.pdf",
+      "linkLabel": "Download PDF ↓",
+      "courseId": "applied-optics-lasers"
+    },
+    {
+      "title": "Reflection, Refraction, Prisms, and Waveguides — MIT OCW PDF",
+      "description": "Lecture 2 slides from MIT OpenCourseWare, 2.71 Optics (Spring 2009). MIT OpenCourseWare; CC BY-NC-SA 4.0. Non-commercial reuse requires attribution and the same license for adaptations.",
+      "category": "Lecture notes PDF",
+      "url": "assets/resources/mit-optics-lecture-02-reflection-refraction.pdf",
+      "linkLabel": "Download PDF ↓",
+      "courseId": "applied-optics-lasers"
+    },
+    {
+      "title": "Official MMU programme information",
+      "description": "Official programme overview. The page provided programme information but no downloadable curriculum PDF when checked; this is a reference page, not a curriculum document.",
+      "category": "Programme reference",
+      "url": "https://www.mmu.ac.ke/bachelor-of-science-in-renewable-energy-and-technology/",
+      "linkLabel": "Open MMU programme page ↗",
+      "courseId": "renewable-energy-technology"
+    },
+    {
+      "title": "Light Absorption and Optical Losses — MIT OCW PDF",
+      "description": "Lecture notes on light absorption and optical losses from MIT OpenCourseWare, 2.627 Fundamentals of Photovoltaics (Fall 2013). MIT OpenCourseWare; CC BY-NC-SA 4.0. Non-commercial reuse requires attribution and the same license for adaptations.",
+      "category": "Lecture notes PDF",
+      "url": "assets/resources/mit-photovoltaics-lecture-03-light-absorption.pdf",
+      "linkLabel": "Download PDF ↓",
+      "courseId": "renewable-energy-technology"
+    },
+    {
+      "title": "Charge Transport and Separation — MIT OCW PDF",
+      "description": "Lecture notes on charge transport and separation from MIT OpenCourseWare, 2.627 Fundamentals of Photovoltaics (Fall 2013). MIT OpenCourseWare; CC BY-NC-SA 4.0. Non-commercial reuse requires attribution and the same license for adaptations.",
+      "category": "Lecture notes PDF",
+      "url": "assets/resources/mit-photovoltaics-lecture-06-charge-transport.pdf",
+      "linkLabel": "Download PDF ↓",
+      "courseId": "renewable-energy-technology"
+    },
+    {
+      "title": "Innovation in Photovoltaics Research and Development — MIT OCW PDF",
+      "description": "Lecture notes on innovation in photovoltaic research and development from MIT OpenCourseWare, 2.627 Fundamentals of Photovoltaics (Fall 2013). MIT OpenCourseWare; CC BY-NC-SA 4.0. Non-commercial reuse requires attribution and the same license for adaptations.",
+      "category": "Lecture notes PDF",
+      "url": "assets/resources/mit-photovoltaics-lecture-20-pv-research.pdf",
+      "linkLabel": "Download PDF ↓",
+      "courseId": "renewable-energy-technology"
+    },
+    {
+      "title": "Fundamentals of Photovoltaics — MIT OCW course",
+      "description": "MIT OpenCourseWare course page with free lecture videos, readings, and other course materials. This is a course resource page, not a PDF; materials are shared under CC BY-NC-SA 4.0 unless otherwise noted.",
+      "category": "Open course",
+      "url": "https://ocw.mit.edu/courses/2-627-fundamentals-of-photovoltaics-fall-2013/",
+      "linkLabel": "Open MIT OCW course ↗",
+      "courseId": "renewable-energy-technology"
+    }
+  ],
+  "courseRepresentatives": [
+    {
+      "courseId": "analytical-chemistry",
+      "representative": null,
+      "assistants": []
+    },
+    {
+      "courseId": "industrial-chemistry",
+      "representative": null,
+      "assistants": []
+    },
+    {
+      "courseId": "mathematics-computer-science",
+      "representative": null,
+      "assistants": []
+    },
+    {
+      "courseId": "applied-physics-computer-science",
+      "representative": null,
+      "assistants": []
+    },
+    {
+      "courseId": "applied-optics-lasers",
+      "representative": null,
+      "assistants": []
+    },
+    {
+      "courseId": "renewable-energy-technology",
+      "representative": null,
+      "assistants": []
+    }
+  ]
+}

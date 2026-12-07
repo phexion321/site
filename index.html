@@ -1,0 +1,2257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b68">
+  <title>MMU FOST Faculty Portal</title>
+  <style>
+    /* Update these variables to change the portal's colour theme. */
+    :root {
+      color-scheme: light;
+      --brand-blue: #172b68;
+      --brand-deep: #101b46;
+      --brand-pale: #edf1fa;
+      --brand-red: #e51b32;
+      --red-pale: #fff0f2;
+      --ink: #172033;
+      --muted: #687386;
+      --line: #dce2ed;
+      --paper: #fff;
+      --canvas: #f1f4f9;
+      --navy: #0c1739;
+      --navy-soft: #1c2d5a;
+      --green: #24705b;
+      --shadow: 0 18px 48px rgb(16 31 79 / 8%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px circle at 8% 8%, rgb(229 27 50 / 7%), transparent 48%),
+        radial-gradient(700px circle at 92% 18%, rgb(23 43 104 / 8%), transparent 42%),
+        linear-gradient(145deg, #fbfcff, var(--canvas));
+      color: var(--ink);
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--brand-blue); }
+    .topbar { position: relative; z-index: 3; background: rgb(255 255 255 / 92%); border-bottom: 1px solid rgb(220 226 237 / 80%); backdrop-filter: blur(14px); }
+    .topbar-inner { width: min(1280px, calc(100% - 56px)); min-height: 86px; margin: auto; display: flex; align-items: center; gap: 16px; }
+    .logo { display: grid; place-items: center; flex: 0 0 48px; height: 48px; overflow: hidden; padding: 2px; border: 1px solid #e8ebf2; border-radius: 13px; background: #fff; box-shadow: 0 8px 18px rgb(23 43 104 / 10%); }
+    .logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .brand { min-width: 0; }
+    .brand h1 { margin: 0; font-size: 15px; line-height: 1.4; font-weight: 760; }
+    .brand p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+    .course-pill { max-width: 220px; overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+    .button { display: inline-flex; min-height: 40px; align-items: center; justify-content: center; gap: 7px; padding: 9px 14px; border: 1px solid transparent; border-radius: 9px; background: var(--brand-blue); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; transition: background .15s, transform .15s; }
+    .button:hover { background: var(--brand-deep); transform: translateY(-1px); }
+    .button.secondary { border-color: var(--line); background: #fff; color: var(--ink); }
+    .button.secondary:hover { background: #f2f5fb; }
+    .button.danger { border-color: #f0cbd1; background: #fff; color: #b51c30; }
+    .button.small { min-height: 32px; padding: 6px 10px; font-size: 12px; }
+    .button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+    .nav-wrap { background: rgb(255 255 255 / 86%); box-shadow: 0 8px 24px rgb(16 31 79 / 4%); }
+    .nav { width: min(1280px, calc(100% - 56px)); display: flex; gap: 7px; margin: auto; overflow-x: auto; border-top: 1px solid #edf0f6; scrollbar-width: thin; }
+    .nav button { flex: 0 0 auto; padding: 14px 13px 12px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--muted); font-size: 13px; font-weight: 650; }
+    .nav button:hover, .nav button.active { border-bottom-color: var(--brand-red); color: var(--brand-blue); }
+    main { width: min(1280px, calc(100% - 56px)); min-height: calc(100vh - 165px); margin: 0 auto; padding: 38px 0 64px; }
+    .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 23px; }
+    .eyebrow { margin: 0 0 7px; color: var(--brand-blue); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 0; font-size: clamp(24px, 3.2vw, 32px); letter-spacing: -.045em; }
+    .subtitle { margin: 7px 0 0; color: var(--muted); font-size: 14px; }
+    .card { border: 1px solid rgb(220 226 237 / 90%); border-radius: 17px; background: var(--paper); box-shadow: var(--shadow); }
+    .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .toolbar .spacer { flex: 1; }
+    .field, .search { min-height: 42px; padding: 9px 12px; border: 1px solid #dce2ed; border-radius: 8px; background: #fff; color: var(--ink); }
+    .search { width: min(320px, 100%); }
+    .field:focus, .search:focus { outline: 3px solid rgb(23 43 104 / 12%); border-color: var(--brand-blue); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { padding: 13px 16px; background: #f7f9fc; color: var(--muted); font-size: 11px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+    td { padding: 15px 16px; border-top: 1px solid #edf0f6; font-size: 13px; vertical-align: middle; }
+    td strong { font-weight: 720; }
+    .table-card { overflow: hidden; }
+
+    .unit-chip { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 6px; background: var(--brand-pale); color: var(--brand-blue); font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .empty { padding: 42px 22px; text-align: center; }
+    .empty-mark { display: grid; width: 42px; height: 42px; place-items: center; margin: 0 auto 13px; border-radius: 12px; background: var(--brand-pale); color: var(--brand-blue); font-size: 20px; font-weight: 700; }
+    .empty h3 { margin: 0; font-size: 15px; }
+    .empty p { max-width: 410px; margin: 7px auto 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .lecturer-card, .note-card, .venue-card { padding: 19px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .feature-card { min-width: 0; padding: 20px; }
+    .feature-card h3 { margin: 11px 0 7px; font-size: 17px; }
+    .feature-card p { margin: 7px 0; color: var(--muted); font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .feature-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 11px; }
+    .feature-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 14px; font-size: 12px; font-weight: 650; }
+    .deadline-soon { border: 1px solid #f0c8ce; background: var(--red-pale); color: #b51c30; }
+    .rep-contact { padding-top: 12px; border-top: 1px solid #edf0f6; }
+    .rep-contact strong { display: block; margin-bottom: 5px; font-size: 12px; }
+    .rep-assistants { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .feature-toolbar { margin-bottom: 16px; }
+    .search-results { display: grid; gap: 12px; }
+    .search-result { padding: 16px 18px; }
+    .search-result h3 { margin: 9px 0 5px; font-size: 15px; }
+    .search-result p { margin: 5px 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .search-result .button { margin-top: 8px; }
+    .portal-link { display: block; padding: 21px; color: inherit; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+    .portal-link:hover { transform: translateY(-2px); box-shadow: 0 16px 34px rgb(16 31 79 / 10%); }
+    .portal-link:focus-visible { outline: 3px solid rgb(23 43 104 / 25%); outline-offset: 3px; }
+    .portal-link h3 { margin: 0 0 7px; color: var(--brand-blue); font-size: 16px; }
+    .portal-link p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .portal-link span { display: inline-block; margin-top: 14px; color: var(--brand-blue); font-size: 12px; font-weight: 750; }
+    .lecturer-card h3, .note-card h3 { margin: 11px 0 4px; font-size: 16px; }
+    .lecturer-card p, .note-card p, .venue-card p { margin: 6px 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .lecturer-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; font-size: 12px; font-weight: 650; }
+    .note-card { display: flex; flex-direction: column; min-height: 195px; }
+    .note-card .button { align-self: flex-start; margin-top: auto; }
+    .venue-card { display: flex; flex-direction: column; }
+    .venue-card .venue-name { margin: 12px 0 2px; color: var(--ink); font-size: 18px; font-weight: 760; }
+    .selection-shell { min-height: calc(100vh - 165px); display: grid; place-items: center; }
+    .selection-card { width: min(690px, 100%); padding: clamp(23px, 5vw, 43px); }
+    .selection-card .logo { width: 56px; height: 56px; margin-bottom: 22px; }
+    .selection-card h2 { max-width: 500px; }
+    .selection-card .subtitle { max-width: 490px; line-height: 1.65; }
+    .selection-form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 27px; }
+    .form-field { display: flex; flex-direction: column; gap: 7px; }
+    .form-field label { color: #424b5c; font-size: 12px; font-weight: 700; }
+    .form-field .field { width: 100%; }
+    .selection-form .button { grid-column: 1 / -1; margin-top: 5px; }
+    .footer-note { margin: 19px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; text-align: center; }
+    .field, .search { min-height: 48px; border-color: #dce2ed; border-radius: 10px; background: #fbfcfe; transition: background .2s, border-color .2s, box-shadow .2s; }
+    .field:focus, .search:focus { outline: none; border-color: #526cae; background: #fff; box-shadow: 0 0 0 4px rgb(23 43 104 / 10%); }
+    .button { min-height: 44px; border-radius: 10px; background: linear-gradient(135deg, #203b88, #101b46); box-shadow: 0 6px 15px rgb(23 43 104 / 16%); }
+    .button:hover { background: linear-gradient(135deg, #172b68, #0b153d); box-shadow: 0 9px 20px rgb(23 43 104 / 22%); }
+    .button.secondary { box-shadow: none; }
+    .selection-card { border-radius: 22px; box-shadow: 0 24px 70px rgb(16 31 79 / 12%); }
+    .selection-card .logo { border: 0; background: #fff; box-shadow: none; }
+    .selection-card h2 { font-size: clamp(27px, 3vw, 34px); letter-spacing: -.05em; }
+    .security-note { border-color: #dce4f2; border-radius: 11px; background: #f6f8fc; }
+    .page-heading h2 { font-weight: 730; }
+    .table-card, .lecturer-card, .note-card, .venue-card { border-radius: 16px; box-shadow: 0 10px 30px rgb(16 31 79 / 6%); }
+    .nav button { padding: 15px 15px 13px; font-weight: 700; }
+    .nav button:hover, .nav button.active { color: var(--brand-blue); }
+    .nav button.active { background: linear-gradient(0deg, rgb(23 43 104 / 6%), transparent 78%); }
+    .toast { position: fixed; z-index: 30; right: 20px; bottom: 20px; max-width: min(420px, calc(100% - 40px)); padding: 12px 16px; border-radius: 9px; background: #24232a; color: white; box-shadow: var(--shadow); font-size: 13px; }
+    .toast.error { background: #b51c30; }
+    .security-note { padding: 12px 14px; border: 1px solid #dbe3f1; border-radius: 9px; background: #f5f7fc; color: #34466d; font-size: 12px; line-height: 1.5; }
+    .hidden { display: none !important; }
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topbar-inner, main, .nav { width: min(100% - 32px, 1280px); }
+      .course-pill { display: none; }
+    }
+    @media (max-width: 520px) {
+      .topbar-inner { min-height: 72px; gap: 10px; }
+      .logo { flex-basis: 42px; height: 42px; border-radius: 12px; }
+      .brand h1 { font-size: 13px; }
+      .brand p { font-size: 10px; }
+      .topbar-actions .button { min-height: 36px; padding: 7px 9px; font-size: 11px; }
+      main { padding-top: 24px; }
+      .page-heading { align-items: flex-start; flex-direction: column; }
+      .grid { grid-template-columns: 1fr; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .selection-form { grid-template-columns: 1fr; }
+      .selection-form .button { grid-column: 1; }
+      .toolbar { align-items: stretch; }
+      .toolbar .search { width: 100%; }
+      .toolbar .spacer { display: none; }
+    }
+    .topbar { background: rgb(255 255 255 / 96%); box-shadow: 0 6px 24px rgb(16 31 79 / 6%); }
+    .nav-wrap { border-bottom: 1px solid rgb(220 226 237 / 80%); }
+    .home-hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(230px, .7fr);
+      align-items: center;
+      gap: 28px;
+      min-height: 300px;
+      overflow: hidden;
+      margin-bottom: 34px;
+      padding: clamp(26px, 5vw, 52px);
+      border: 1px solid rgb(255 255 255 / 14%);
+      border-radius: 26px;
+      background: linear-gradient(118deg, #0c1739 0%, #172b68 58%, #b51c30 100%);
+      color: #fff;
+      box-shadow: 0 24px 60px rgb(16 31 79 / 22%);
+    }
+    .home-hero::before, .home-hero::after {
+      position: absolute;
+      border: 1px solid rgb(255 255 255 / 10%);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .home-hero::before { top: -190px; right: 7%; width: 440px; height: 440px; box-shadow: 0 0 0 36px rgb(255 255 255 / 2%), 0 0 0 80px rgb(255 255 255 / 2%); }
+    .home-hero::after { right: 17%; bottom: -240px; width: 360px; height: 360px; background: radial-gradient(circle, rgb(255 255 255 / 10%), transparent 68%); }
+    .home-hero-copy, .home-hero-art { position: relative; z-index: 1; }
+    .home-hero-kicker { margin: 0 0 14px; color: #ffd9df; font-size: 11px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+    .home-hero h2 { max-width: 620px; font-size: clamp(36px, 5.2vw, 58px); font-weight: 720; line-height: 1.02; letter-spacing: -.06em; }
+    .home-hero-copy > p:not(.home-hero-kicker) { max-width: 560px; margin: 17px 0 0; color: rgb(255 255 255 / 76%); font-size: 15px; line-height: 1.75; }
+    .home-course-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 21px; padding: 8px 11px; border: 1px solid rgb(255 255 255 / 19%); border-radius: 999px; background: rgb(255 255 255 / 8%); color: rgb(255 255 255 / 90%); font-size: 11px; font-weight: 650; }
+    .home-course-badge::before { width: 7px; height: 7px; border-radius: 50%; background: var(--brand-red); content: ""; }
+    .home-primary-button { margin-top: 23px; border-color: #fff; background: #fff; color: var(--brand-blue); box-shadow: 0 9px 22px rgb(12 23 57 / 18%); }
+    .home-primary-button:hover { border-color: #fff0f2; background: #fff0f2; color: var(--brand-deep); }
+    .home-hero-art {
+      display: grid;
+      min-height: 205px;
+      align-content: center;
+      justify-items: center;
+      padding: 20px;
+      border: 1px solid rgb(255 255 255 / 15%);
+      border-radius: 22px;
+      background: rgb(255 255 255 / 7%);
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .home-hero-logo { display: grid; width: 66px; height: 66px; place-items: center; overflow: hidden; padding: 5px; border: 1px solid rgb(255 255 255 / 40%); border-radius: 20px; background: #fff; box-shadow: 0 12px 30px rgb(12 23 57 / 18%); }
+    .home-hero-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .home-hero-art strong { margin-top: 15px; font-size: 18px; letter-spacing: -.02em; }
+    .home-hero-art p { margin: 5px 0 0; color: rgb(255 255 255 / 70%); font-size: 11px; line-height: 1.5; }
+    .home-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin: 0 0 15px; }
+    .home-section-heading h3 { margin: 0; font-size: 20px; letter-spacing: -.035em; }
+    .home-section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .portal-link {
+      position: relative;
+      display: flex;
+      min-height: 178px;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 19px;
+      border-radius: 16px;
+      box-shadow: 0 9px 26px rgb(16 31 79 / 6%);
+    }
+    .portal-link:hover { transform: translateY(-4px); border-color: #cbd5ea; box-shadow: 0 18px 34px rgb(16 31 79 / 12%); }
+    .portal-link-top { display: flex; width: 100%; align-items: center; justify-content: space-between; }
+    .portal-icon { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid #dfe5f2; border-radius: 13px; background: linear-gradient(145deg, #f8faff, #edf1fa); color: var(--brand-blue); font-size: 12px; font-weight: 850; letter-spacing: .06em; }
+    .portal-arrow { color: #8190b1; font-size: 20px; transition: color .15s, transform .15s; }
+    .portal-link:hover .portal-arrow { color: var(--brand-red); transform: translate(2px, -2px); }
+    .portal-link h3 { margin: 14px 0 5px; font-size: 15px; }
+    .portal-link p { font-size: 12px; }
+    .portal-link span:last-child { margin-top: auto; padding-top: 13px; font-size: 11px; }
+    .portal-link:focus-visible { outline: 3px solid rgb(23 43 104 / 28%); outline-offset: 3px; }
+    .feature-card { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .feature-card:hover { transform: translateY(-2px); border-color: #cbd5ea; box-shadow: 0 16px 34px rgb(16 31 79 / 10%); }
+    .feature-actions a { display: inline-flex; align-items: center; min-height: 34px; padding: 7px 11px; border: 1px solid #dbe2f0; border-radius: 9px; background: #f8faff; color: var(--brand-blue); text-decoration: none; transition: background .15s, border-color .15s; }
+    .feature-actions a:hover { border-color: #f0b8c0; background: #fff0f2; }
+    .note-share-panel { margin-bottom: 17px; padding: clamp(18px, 3vw, 25px); }
+    .note-share-panel h3 { margin: 0; font-size: 18px; letter-spacing: -.025em; }
+    .note-share-panel > .subtitle { margin: 6px 0 17px; line-height: 1.6; }
+    .note-share-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .note-share-form .full { grid-column: 1 / -1; }
+    .note-share-form input[type="file"] { min-height: 48px; padding: 8px; }
+    .note-rights { display: flex; align-items: flex-start; gap: 10px; color: #51494d; font-size: 12px; line-height: 1.6; }
+    .note-rights input { margin-top: 3px; accent-color: var(--brand-red); }
+    .note-share-status { min-height: 20px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .note-share-submit { justify-self: start; }
+    .note-share-config, .note-share-error { margin: 12px 0 0; }
+    @media (max-width: 900px) {
+      .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .home-hero { grid-template-columns: minmax(0, 1fr) minmax(190px, .62fr); gap: 20px; }
+    }
+    @media (max-width: 600px) {
+      .home-hero { grid-template-columns: 1fr; gap: 19px; margin-bottom: 28px; padding: 25px 22px; border-radius: 20px; }
+      .home-hero h2 { font-size: clamp(36px, 10vw, 48px); }
+      .home-hero-copy > p:not(.home-hero-kicker) { margin-top: 13px; font-size: 13px; }
+      .home-hero-art { min-height: 150px; grid-template-columns: auto 1fr; justify-items: start; gap: 0 13px; padding: 15px; text-align: left; }
+      .home-hero-logo { grid-row: span 2; width: 53px; height: 53px; border-radius: 15px; }
+      .home-hero-art strong { margin-top: 0; align-self: end; font-size: 15px; }
+      .home-hero-art p { align-self: start; }
+      .home-grid { grid-template-columns: 1fr; gap: 10px; }
+      .portal-link { min-height: 154px; }
+      .note-share-form { grid-template-columns: 1fr; }
+      .note-share-form .full { grid-column: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      border-bottom-color: rgb(220 226 237 / 80%);
+      background: rgb(255 255 255 / 88%);
+      backdrop-filter: blur(18px) saturate(140%);
+    }
+    .topbar-inner { min-height: 78px; }
+    .brand h1 { font-size: 14px; }
+    .brand p { letter-spacing: .01em; }
+    .nav-wrap { background: rgb(250 251 254 / 94%); }
+    .nav button { position: relative; padding: 13px 16px 11px; border-bottom: 0; }
+    .nav button::after {
+      position: absolute;
+      right: 16px;
+      bottom: 0;
+      left: 16px;
+      height: 2px;
+      border-radius: 2px 2px 0 0;
+      background: transparent;
+      content: "";
+    }
+    .nav button.active::after { background: var(--brand-red); }
+    main { padding-top: 32px; }
+
+    .selection-shell {
+      position: relative;
+      min-height: calc(100vh - 126px);
+      overflow: hidden;
+    }
+    .selection-shell::before {
+      position: fixed;
+      z-index: -1;
+      top: 78px;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background:
+        radial-gradient(circle at 82% 18%, rgb(229 27 50 / 12%), transparent 22%),
+        radial-gradient(circle at 12% 86%, rgb(23 43 104 / 9%), transparent 26%),
+        linear-gradient(135deg, #f6f8fc 0%, #fff 54%, #edf1f8 100%);
+      content: "";
+    }
+    .selection-card {
+      display: grid;
+      width: min(1120px, 100%);
+      grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid rgb(255 255 255 / 70%);
+      border-radius: 28px;
+      background: #fff;
+      box-shadow: 0 34px 90px rgb(16 31 79 / 17%);
+    }
+    .selection-card-main {
+      padding: clamp(30px, 5vw, 54px);
+    }
+    .selection-card-main > .logo {
+      width: 54px;
+      height: 54px;
+      margin-bottom: 26px;
+      border: 0;
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgb(23 43 104 / 14%);
+    }
+    .selection-card-main .eyebrow { margin-bottom: 10px; }
+    .selection-card-main h2 {
+      max-width: 520px;
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: .98;
+    }
+    .selection-card-main .subtitle {
+      max-width: 520px;
+      margin-top: 18px;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .selection-card-main .selection-form { margin-top: 30px; }
+    .selection-card-main .form-field:first-child { grid-column: 1 / -1; }
+    .selection-card-main .field {
+      height: 52px;
+      border-radius: 12px;
+    }
+    .selection-card-main .button {
+      height: 52px;
+      margin-top: 4px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+    .selection-card-main .footer-note { text-align: left; }
+    .selection-visual {
+      position: relative;
+      display: flex;
+      min-height: 610px;
+      align-items: flex-end;
+      overflow: hidden;
+      padding: 38px;
+      background:
+        linear-gradient(150deg, rgb(229 27 50 / 16%) 0%, transparent 38%),
+        linear-gradient(145deg, #0c1739 0%, #1c2d5a 48%, #b51c30 118%);
+      color: #fff;
+    }
+    .selection-visual::before {
+      position: absolute;
+      top: -150px;
+      right: -180px;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgb(255 255 255 / 12%);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 46px rgb(255 255 255 / 3%),
+        0 0 0 92px rgb(255 255 255 / 2%);
+      content: "";
+    }
+    .selection-visual::after {
+      position: absolute;
+      right: -50px;
+      bottom: -180px;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%, rgb(255 255 255 / 16%), transparent 65%);
+      content: "";
+    }
+    .selection-visual-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+    .selection-visual-index {
+      display: flex;
+      width: 72px;
+      height: 72px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      border: 1px solid rgb(255 255 255 / 18%);
+      border-radius: 22px;
+      background: rgb(255 255 255 / 9%);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .12em;
+      backdrop-filter: blur(12px);
+    }
+    .selection-visual h3 {
+      max-width: 360px;
+      margin: 0;
+      font-size: clamp(27px, 3vw, 38px);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+    .selection-visual p {
+      max-width: 390px;
+      margin: 13px 0 0;
+      color: rgb(255 255 255 / 68%);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .selection-visual-meta {
+      display: flex;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .selection-visual-meta span {
+      padding: 8px 10px;
+      border: 1px solid rgb(255 255 255 / 14%);
+      border-radius: 999px;
+      background: rgb(255 255 255 / 7%);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .04em;
+    }
+
+    .home-hero {
+      border-radius: 30px;
+      box-shadow: 0 28px 70px rgb(16 31 79 / 20%);
+    }
+    .portal-link {
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgb(16 31 79 / 7%);
+    }
+    .card, .table-card, .feature-card, .lecturer-card, .note-card, .venue-card {
+      border-color: rgb(220 226 237 / 88%);
+    }
+
+    @media (max-width: 860px) {
+      .selection-card {
+        grid-template-columns: 1fr;
+        max-width: 680px;
+      }
+      .selection-visual {
+        min-height: 260px;
+        order: -1;
+        align-items: center;
+      }
+      .selection-visual h3 { max-width: 560px; font-size: 30px; }
+      .selection-visual p { max-width: 540px; }
+    }
+    @media (max-width: 600px) {
+      .topbar-inner { min-height: 70px; }
+      .selection-shell { min-height: calc(100vh - 116px); align-items: start; padding: 18px 0 36px; }
+      .selection-card { border-radius: 22px; }
+      .selection-visual { min-height: 220px; padding: 24px; }
+      .selection-visual-index { width: 54px; height: 54px; margin-bottom: 14px; border-radius: 16px; }
+      .selection-visual h3 { font-size: 27px; }
+      .selection-visual p { font-size: 12px; }
+      .selection-card-main { padding: 26px 22px 30px; }
+      .selection-card-main > .logo { display: none; }
+      .selection-card-main h2 { font-size: 39px; }
+      .selection-card-main .subtitle { font-size: 13px; }
+      .selection-card-main .selection-form { grid-template-columns: 1fr 1fr; gap: 11px; }
+      .selection-card-main .selection-form .form-field:first-child { grid-column: 1 / -1; }
+      .selection-card-main .selection-form .button { grid-column: 1 / -1; }
+      .selection-visual-meta { flex-wrap: wrap; margin-top: 16px; }
+    }
+
+    .selection-shell {
+      perspective: 1400px;
+    }
+    .selection-card {
+      transform-style: preserve-3d;
+      transition: transform .18s ease-out, box-shadow .18s ease-out;
+      will-change: transform;
+    }
+    .selection-card-main {
+      position: relative;
+      z-index: 2;
+      transform: translateZ(28px);
+    }
+    .selection-visual {
+      transform: translateZ(12px);
+      transform-style: preserve-3d;
+    }
+    .selection-visual::before,
+    .selection-visual::after {
+      transform: translateZ(-22px);
+    }
+    .selection-visual-index {
+      transform: translateZ(38px);
+      box-shadow: 0 18px 36px rgb(12 23 57 / 20%);
+    }
+    .selection-visual h3,
+    .selection-visual p,
+    .selection-visual-meta {
+      transform: translateZ(26px);
+    }
+    .selection-card-main .logo,
+    .selection-card-main .selection-form,
+    .selection-card-main .footer-note {
+      transform: translateZ(20px);
+    }
+    .portal-link,
+    .feature-card,
+    .lecturer-card,
+    .note-card,
+    .venue-card,
+    .table-card {
+      transform-style: preserve-3d;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .portal-link:hover,
+    .feature-card:hover,
+    .lecturer-card:hover,
+    .note-card:hover,
+    .venue-card:hover {
+      transform: translateY(-5px) perspective(900px) rotateX(1.5deg) rotateY(-1.5deg);
+    }
+    .home-hero {
+      transform-style: preserve-3d;
+      box-shadow:
+        0 32px 70px rgb(16 31 79 / 22%),
+        0 12px 24px rgb(16 31 79 / 12%);
+    }
+    .home-hero-copy,
+    .home-hero-art {
+      transform: translateZ(18px);
+    }
+    .home-hero-art {
+      box-shadow: 0 24px 50px rgb(12 23 57 / 18%);
+      backdrop-filter: blur(14px) saturate(130%);
+    }
+    @media (max-width: 860px) {
+      .selection-card-main,
+      .selection-visual,
+      .selection-visual-index,
+      .selection-visual h3,
+      .selection-visual p,
+      .selection-visual-meta,
+      .selection-card-main .logo,
+      .selection-card-main .selection-form,
+      .selection-card-main .footer-note {
+        transform: none;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .selection-card,
+      .portal-link,
+      .feature-card,
+      .lecturer-card,
+      .note-card,
+      .venue-card {
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    @keyframes premiumEntrance {
+      0% { opacity: 0; transform: translateY(24px) scale(.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes visualReveal {
+      0% { opacity: 0; transform: translateX(28px) translateZ(12px); }
+      100% { opacity: 1; transform: translateX(0) translateZ(12px); }
+    }
+    @keyframes softFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(8px, -10px, 0) rotate(1deg); }
+    }
+    @keyframes shimmer {
+      0% { background-position: 180% 0; }
+      100% { background-position: -80% 0; }
+    }
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 18px 36px rgb(12 23 57 / 18%), 0 0 0 0 rgb(229 27 50 / 0); }
+      50% { box-shadow: 0 18px 36px rgb(12 23 57 / 18%), 0 0 0 8px rgb(229 27 50 / 10%); }
+    }
+
+    .selection-card {
+      animation: premiumEntrance .75s cubic-bezier(.2, .75, .25, 1) both;
+      border-color: rgb(23 43 104 / 18%);
+    }
+    .selection-visual {
+      animation: visualReveal .85s .12s cubic-bezier(.2, .75, .25, 1) both;
+    }
+    .selection-visual::before {
+      animation: softFloat 9s ease-in-out infinite;
+    }
+    .selection-visual::after {
+      animation: softFloat 12s 1s ease-in-out infinite reverse;
+    }
+    .selection-visual-index {
+      color: var(--red-pale);
+      animation: pulseGold 3.8s ease-in-out infinite;
+    }
+    .selection-card-main .eyebrow {
+      color: var(--brand-red);
+    }
+    .selection-card-main .button {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #203b88 0%, #101b46 100%);
+    }
+    .selection-card-main .button::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgb(255 255 255 / 24%) 48%, transparent 72%);
+      background-size: 220% 100%;
+      content: "";
+      animation: shimmer 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .selection-visual-meta span {
+      border-color: rgb(229 27 50 / 32%);
+      background: rgb(229 27 50 / 12%);
+      color: #ffe2e6;
+    }
+    .button,
+    .portal-link,
+    .feature-card,
+    .lecturer-card,
+    .note-card,
+    .venue-card {
+      transition:
+        transform .22s cubic-bezier(.2, .75, .25, 1),
+        box-shadow .22s ease,
+        border-color .22s ease,
+        background .22s ease;
+    }
+    .home-hero {
+      background:
+        radial-gradient(circle at 78% 18%, rgb(229 27 50 / 16%), transparent 22%),
+        linear-gradient(118deg, #0c1739 0%, #1c2d5a 48%, #b51c30 100%);
+    }
+    .home-course-badge {
+      border-color: rgb(229 27 50 / 40%);
+      color: #ffe2e6;
+    }
+    .home-course-badge::before {
+      background: var(--brand-red);
+      box-shadow: 0 0 12px rgb(229 27 50 / 65%);
+    }
+    .portal-icon {
+      border-color: rgb(23 43 104 / 18%);
+      background: linear-gradient(145deg, #fff, #edf1fa);
+      color: var(--brand-blue);
+    }
+    .unit-chip {
+      background: var(--brand-pale);
+      color: var(--brand-blue);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .selection-card,
+      .selection-visual,
+      .selection-visual::before,
+      .selection-visual::after,
+      .selection-visual-index,
+      .selection-card-main .button::after {
+        animation: none !important;
+      }
+    }
+
+    .cursor-glow {
+      position: fixed;
+      z-index: 999;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgb(229 27 50 / 10%), rgb(23 43 104 / 5%) 38%, transparent 68%);
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      transition: opacity .25s ease;
+      mix-blend-mode: multiply;
+    }
+    .reveal-ready {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .65s cubic-bezier(.2, .75, .25, 1), transform .65s cubic-bezier(.2, .75, .25, 1);
+    }
+    .reveal-ready.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .course-swap {
+      animation: courseSwap .45s cubic-bezier(.2, .75, .25, 1);
+    }
+    @keyframes courseSwap {
+      0% { opacity: .35; transform: translateY(8px) scale(.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .portal-link,
+    .feature-card,
+    .lecturer-card,
+    .note-card,
+    .venue-card {
+      will-change: transform;
+    }
+    @media (pointer: coarse), (prefers-reduced-motion: reduce) {
+      .cursor-glow { display: none; }
+    }
+    .rep-panel { margin: 0 0 18px; padding: 21px; }
+    .rep-panel h3 { margin: 0; font-size: 17px; }
+    .rep-panel > p { margin: 6px 0 16px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .rep-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .rep-form .form-field { min-width: 0; }
+    .rep-form .form-field.full { grid-column: 1 / -1; }
+    .rep-form .field { width: 100%; }
+    .rep-form .button { justify-self: start; }
+    .rep-status { min-height: 18px; margin: 0; color: var(--muted); font-size: 12px; }
+    .rep-scope { display: inline-flex; align-items: center; gap: 7px; color: var(--brand-blue); font-size: 11px; font-weight: 750; }
+    .rep-scope::before { width: 7px; height: 7px; border-radius: 50%; background: #24805b; content: ""; }
+    .rep-login-card { width: min(520px, 100%); margin: 0 auto; padding: clamp(24px, 4vw, 38px); }
+    .rep-login-form { display: grid; gap: 14px; margin-top: 20px; }
+    .rep-login-form .field { width: 100%; }
+    .rep-login-form .button { width: 100%; }
+    .rep-login-note { margin: 14px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    @media (max-width: 760px) {
+      .rep-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topbar-actions { gap: 6px; }
+      #repButton, #repSignOutButton { min-height: 34px; padding: 6px 9px; font-size: 10px; }
+    }
+    @media (max-width: 520px) {
+      .rep-form { grid-template-columns: 1fr; }
+      .rep-form .form-field.full { grid-column: 1; }
+      .rep-panel { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo"><img src="assets/mmu-logo.png" alt="Multimedia University of Kenya logo"></div>
+      <div class="brand">
+        <h1>Multimedia University of Kenya</h1>
+        <p>Faculty of Science and Technology · Faculty Portal</p>
+      </div>
+      <div class="topbar-actions">
+        <span id="coursePill" class="course-pill"></span>
+        <button id="repButton" class="button secondary small" type="button">Class rep sign in</button>
+        <button id="repSignOutButton" class="button secondary small hidden" type="button">Sign out</button>
+        <button id="switchButton" class="button secondary hidden" type="button">Switch course</button>
+      </div>
+    </div>
+  </header>
+  <div id="navWrap" class="nav-wrap hidden">
+    <nav id="nav" class="nav" aria-label="Main navigation"></nav>
+  </div>
+  <main id="main"></main>
+  <div id="toastRoot" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      // Add or rename courses here. Their IDs are saved with portal records.
+      const COURSES = [
+        { id: "analytical-chemistry", name: "BSc Analytical Chemistry" },
+        { id: "industrial-chemistry", name: "BSc Industrial Chemistry" },
+        { id: "mathematics-computer-science", name: "BSc Mathematics and Computer Science" },
+        { id: "applied-physics-computer-science", name: "BSc Applied Physics and Computer Science" },
+        { id: "applied-optics-lasers", name: "BSc Applied Optics and Lasers" },
+        { id: "renewable-energy-technology", name: "BSc Renewable Energy and Technology" }
+      ];
+      // Paste your Supabase project URL and publishable/anon key here.
+      // Never put a service-role key in this file.
+      const SUPABASE_URL = "https://xspppqhmdneptdofkibb.supabase.co";
+      const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhzcHBwcWhtZG5lcHRkb2ZraWJiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NDI5MDksImV4cCI6MjExMjExODkwOX0.KrCoSg6p5Z3amIolzw0owfW2z70TYXk5SVOwIZISGOI";
+      const supabaseClient = window.supabase?.createClient &&
+        !SUPABASE_URL.startsWith("YOUR_") && !SUPABASE_ANON_KEY.startsWith("YOUR_")
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+        : null;
+      const NOTE_SUBMISSIONS_BUCKET = "fost-note-submissions";
+      const APPROVED_NOTES_BUCKET = "fost-approved-notes";
+      const MAX_NOTE_PDF_BYTES = 20 * 1024 * 1024;
+      const PREFERENCE_KEY = "mmuFstPortalSelectionV1";
+      const TABLES = {
+        classes: "scheduled_classes",
+        lecturers: "course_lecturers",
+        notes: "course_notes",
+        venues: "unit_venues"
+      };
+      const YEARS = ["Year 1", "Year 2", "Year 3", "Year 4"];
+      const SEMESTERS = ["Semester 1", "Semester 2"];
+      const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const NAV_ITEMS = [
+        { id: "home", label: "Home" },
+        { id: "schedule", label: "Scheduled classes" },
+        { id: "lecturers", label: "Lecturers" },
+        { id: "notes", label: "PDFs & notes" },
+        { id: "venues", label: "Venues" }
+      ];
+      const PUBLIC_CONTENT_KEYS = ["announcements", "events", "deadlines", "resources", "courseRepresentatives"];
+
+
+      const main = document.querySelector("#main");
+      const nav = document.querySelector("#nav");
+      const navWrap = document.querySelector("#navWrap");
+      const switchButton = document.querySelector("#switchButton");
+      const repButton = document.querySelector("#repButton");
+      const repSignOutButton = document.querySelector("#repSignOutButton");
+      const coursePill = document.querySelector("#coursePill");
+      const toastRoot = document.querySelector("#toastRoot");
+      let activePage = "home";
+      let selection = readSelection();
+      let repProfile = null;
+      let repLoginError = "";
+      let toastTimer;
+      let renderVersion = 0;
+      let portalContent = null;
+      let portalContentError = "";
+      let noteSharingError = "";
+
+      function emptyData() {
+        return { classes: [], lecturers: [], notes: [], venues: [] };
+      }
+
+      async function loadPortalContent() {
+        const response = await fetch("portal-content.json", { cache: "no-cache" });
+        if (!response.ok) throw new Error(`Could not load portal-content.json (HTTP ${response.status}).`);
+        const content = await response.json();
+        if (!content || PUBLIC_CONTENT_KEYS.some(key => !Array.isArray(content[key]))) {
+          throw new Error("portal-content.json is missing one or more required content lists.");
+        }
+        return content;
+      }
+
+      function publicContent(key) {
+        return portalContent?.[key] || [];
+      }
+
+      function readSelection() {
+        try {
+          const value = JSON.parse(localStorage.getItem(PREFERENCE_KEY) || "null");
+          if (value && COURSES.some(course => course.id === value.courseId) &&
+              YEARS.includes(value.year) && SEMESTERS.includes(value.semester)) return value;
+          return null;
+        } catch (error) {
+          console.error("Could not read the saved course selection.", error);
+          return null;
+        }
+      }
+
+      let data = emptyData();
+
+      function courseName(id) {
+        return COURSES.find(course => course.id === id)?.name || "Unknown course";
+      }
+
+      function currentCourseId() { return selection?.courseId || ""; }
+      function fromDatabase(type, row) {
+        const period = {
+          year: row.study_year ? `Year ${row.study_year}` : undefined,
+          semester: row.semester ? `Semester ${row.semester}` : undefined
+        };
+        if (type === "classes") {
+          return {
+            id: row.id, courseId: row.course_id, ...period, day: row.day,
+            start: String(row.starts_at).slice(0, 5), end: String(row.ends_at).slice(0, 5),
+            unitCode: row.unit_code, unitName: row.unit_name, lecturer: row.lecturer, venue: row.venue
+          };
+        }
+        if (type === "lecturers") {
+          return {
+            id: row.id, courseId: row.course_id, name: row.name, department: row.department,
+            units: row.units_taught, phone: row.phone, email: row.email
+          };
+        }
+        if (type === "notes") {
+          return {
+            id: row.id, courseId: row.course_id, ...period, unitCode: row.unit_code,
+            title: row.title, date: row.posted_on, driveUrl: row.drive_url
+          };
+        }
+        return {
+          id: row.id, courseId: row.course_id, ...period,
+          unitCode: row.unit_code, venue: row.venue, note: row.note
+        };
+      }
+
+      async function loadPortalData() {
+        if (!supabaseClient) return emptyData();
+        const periodYear = Number(selection.year.replace("Year ", ""));
+        const periodSemester = Number(selection.semester.replace("Semester ", ""));
+        const requests = Object.entries(TABLES).map(async ([type, table]) => {
+          let query = supabaseClient.from(table).select("*").eq("course_id", currentCourseId());
+          if (type !== "lecturers") {
+            query = query.eq("study_year", periodYear).eq("semester", periodSemester);
+          }
+          const { data: rows, error } = await query;
+          if (error) throw error;
+          return [type, rows.map(row => fromDatabase(type, row))];
+        });
+        const entries = await Promise.all(requests);
+        const loaded = Object.fromEntries(entries);
+        noteSharingError = "";
+        const { data: approvedRows, error } = await supabaseClient
+          .from("course_note_submissions")
+          .select("id, course_id, study_year, semester, unit_code, title, public_path, created_at")
+          .eq("course_id", currentCourseId())
+          .eq("study_year", periodYear)
+          .eq("semester", periodSemester)
+          .eq("status", "approved")
+          .order("created_at", { ascending: false });
+        if (error) {
+          noteSharingError = error.message || "Approved shared PDFs could not be loaded.";
+          console.error("Could not load approved shared PDFs.", error);
+        } else {
+          const sharedNotes = approvedRows.map(row => ({
+            id: row.id,
+            courseId: row.course_id,
+            year: `Year ${row.study_year}`,
+            semester: `Semester ${row.semester}`,
+            unitCode: row.unit_code,
+            title: row.title,
+            date: row.created_at.slice(0, 10),
+            driveUrl: supabaseClient.storage.from(APPROVED_NOTES_BUCKET).getPublicUrl(row.public_path).data.publicUrl
+          }));
+          loaded.notes = [...(loaded.notes || []), ...sharedNotes];
+        }
+        return loaded;
+      }
+
+      function repOwnsCurrentCourse() {
+        return repProfile?.role === "rep" && repProfile.course_id === currentCourseId();
+      }
+
+      function updateRepButtons() {
+        repButton.textContent = repProfile ? "Rep workspace" : "Class rep sign in";
+        repSignOutButton.classList.toggle("hidden", !repProfile);
+      }
+
+      async function loadRepProfile(userId) {
+        if (!supabaseClient) return null;
+        const { data: profile, error } = await supabaseClient
+          .from("profiles")
+          .select("id, role, course_id")
+          .eq("id", userId)
+          .maybeSingle();
+        if (error) throw error;
+        if (!profile || profile.role !== "rep" || !COURSES.some(course => course.id === profile.course_id)) {
+          return null;
+        }
+        return profile;
+      }
+
+      async function restoreRepSession() {
+        if (!supabaseClient) return;
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (error) throw error;
+        if (!data.session) return;
+        repProfile = await loadRepProfile(data.session.user.id);
+        if (!repProfile) {
+          const { error: signOutError } = await supabaseClient.auth.signOut();
+          if (signOutError) throw signOutError;
+          console.warn("A saved Supabase session does not have an assigned class-rep profile.");
+        }
+        updateRepButtons();
+      }
+
+      async function signInClassRep(email, password, status, submitButton) {
+        if (!supabaseClient) {
+          status.textContent = "Class representative sign-in is unavailable until Supabase is configured.";
+          return;
+        }
+        submitButton.disabled = true;
+        status.textContent = "Signing in…";
+        try {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          let profile;
+          try {
+            profile = await loadRepProfile(data.user.id);
+          } catch (profileError) {
+            const { error: signOutError } = await supabaseClient.auth.signOut();
+            if (signOutError) console.error("Could not clear an unverified representative session.", signOutError);
+            throw profileError;
+          }
+          if (!profile) {
+            const { error: signOutError } = await supabaseClient.auth.signOut();
+            if (signOutError) throw signOutError;
+            throw new Error("This account is not assigned as a class representative. Contact the portal administrator.");
+          }
+          repProfile = profile;
+          repLoginError = "";
+          updateRepButtons();
+          if (!selection || selection.courseId !== profile.course_id) {
+            selection = {
+              courseId: profile.course_id,
+              year: selection?.year || "Year 1",
+              semester: selection?.semester || "Semester 1"
+            };
+            try {
+              localStorage.setItem(PREFERENCE_KEY, JSON.stringify(selection));
+            } catch (storageError) {
+              console.error("Could not save the representative course selection.", storageError);
+            }
+          }
+          activePage = "schedule";
+          showToast(`Signed in for ${courseName(profile.course_id)}.`);
+          await render();
+        } catch (error) {
+          console.error("Class representative sign-in failed.", error);
+          repLoginError = error.message || "Could not sign in. Check your email and password.";
+          status.textContent = repLoginError;
+          showToast(repLoginError, true);
+        } finally {
+          submitButton.disabled = false;
+        }
+      }
+
+      async function signOutClassRep() {
+        if (!supabaseClient) return;
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) {
+          console.error("Could not sign out the class representative.", error);
+          showToast("Could not sign out. Please try again.", true);
+          return;
+        }
+        repProfile = null;
+        repLoginError = "";
+        updateRepButtons();
+        activePage = "home";
+        await render();
+        showToast("Signed out.");
+      }
+
+      function el(tag, options = {}, children = []) {
+        const node = document.createElement(tag);
+        if (options.className) node.className = options.className;
+        if (options.text !== undefined) node.textContent = options.text;
+        if (options.type) node.type = options.type;
+        if (options.href) node.href = options.href;
+        if (options.target) node.target = options.target;
+        if (options.rel) node.rel = options.rel;
+        if (options.name) node.name = options.name;
+        if (options.value !== undefined) node.value = options.value;
+        if (options.id) node.id = options.id;
+        if (options.attributes) {
+          for (const [key, value] of Object.entries(options.attributes)) node.setAttribute(key, value);
+        }
+        for (const child of children) node.append(child);
+        return node;
+      }
+
+      function brandLogo(className = "logo") {
+        return el("div", { className }, [
+          el("img", {
+            attributes: {
+              src: "assets/mmu-logo.png",
+              alt: "Multimedia University of Kenya logo"
+            }
+          })
+        ]);
+      }
+
+      function showToast(message, isError = false) {
+        clearTimeout(toastTimer);
+        toastRoot.replaceChildren(el("div", { className: `toast${isError ? " error" : ""}`, text: message }));
+        toastTimer = setTimeout(() => toastRoot.replaceChildren(), 3600);
+      }
+
+      function filtered(type, includeTerm = "") {
+        return data[type].filter(item =>
+          item.courseId === currentCourseId() &&
+          (!("year" in item) || item.year === selection.year) &&
+          (!("semester" in item) || item.semester === selection.semester) &&
+          (!includeTerm || `${item.unitCode || ""} ${item.title || ""} ${item.unitName || ""}`.toLowerCase().includes(includeTerm.toLowerCase()))
+        );
+      }
+
+      function formatDate(date) {
+        if (!date) return "";
+        const parsed = new Date(`${date}T00:00:00`);
+        return Number.isNaN(parsed.getTime()) ? date : parsed.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      }
+
+      async function setSelection(courseId, year, semester) {
+        const next = { courseId, year, semester };
+        try {
+          localStorage.setItem(PREFERENCE_KEY, JSON.stringify(next));
+        } catch (error) {
+          console.error("Could not save the course selection.", error);
+          showToast("Could not save your selection in browser storage.", true);
+        }
+        selection = next;
+        activePage = "home";
+        render();
+      }
+
+      function renderSelection() {
+        navWrap.classList.add("hidden");
+        switchButton.classList.add("hidden");
+        coursePill.textContent = "";
+        const card = el("section", { className: "selection-card card" });
+        const mainPanel = el("div", { className: "selection-card-main" });
+        mainPanel.append(brandLogo());
+        mainPanel.append(el("p", { className: "eyebrow", text: "Faculty of Science and Technology" }));
+        mainPanel.append(el("h2", { text: "Your faculty, one connected portal." }));
+        mainPanel.append(el("p", { className: "subtitle", text: "Explore FOST timetables, lecturers, notes and venues across its degree courses. Choose a course, year and semester to continue. No account or sign-in is required." }));
+
+        const form = el("form", { className: "selection-form" });
+        const courseSelect = el("select", { className: "field", name: "courseId", attributes: { required: "", "aria-label": "Course" } });
+        courseSelect.append(el("option", { text: "Select a course", value: "" }));
+        for (const course of COURSES) courseSelect.append(el("option", { text: course.name, value: course.id }));
+        const yearSelect = el("select", { className: "field", name: "year", attributes: { required: "" } });
+        for (const year of YEARS) yearSelect.append(el("option", { text: year, value: year }));
+        const semesterSelect = el("select", { className: "field", name: "semester", attributes: { required: "" } });
+        for (const semester of SEMESTERS) semesterSelect.append(el("option", { text: semester, value: semester }));
+        courseSelect.value = selection?.courseId || COURSES[0].id;
+        yearSelect.value = selection?.year || "Year 1";
+        semesterSelect.value = selection?.semester || "Semester 1";
+        for (const [label, control] of [["Course", courseSelect], ["Year of study", yearSelect], ["Semester", semesterSelect]]) {
+          const field = el("div", { className: "form-field" });
+          field.append(el("label", { text: label }), control);
+          form.append(field);
+        }
+        form.append(el("button", { className: "button", text: "Enter your faculty portal →", type: "submit" }));
+        form.addEventListener("submit", async event => {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          await setSelection(courseSelect.value, yearSelect.value, semesterSelect.value);
+        });
+        mainPanel.append(form);
+        mainPanel.append(el("p", { className: "footer-note", text: "No registration or approval is needed." }));
+
+        const visual = el("aside", { className: "selection-visual" });
+        const visualContent = el("div", { className: "selection-visual-content" });
+        const visualTitle = el("h3", { text: "Science. Technology. Possibility." });
+        const visualCourse = el("p", { text: "Six degree pathways. One FOST community." });
+        const visualMeta = el("div", { className: "selection-visual-meta" }, [
+          el("span", { text: "COURSE" }),
+          el("span", { text: "YEAR" }),
+          el("span", { text: "SEMESTER" })
+        ]);
+        visualContent.append(
+          el("div", { className: "selection-visual-index", text: "FOST" }),
+          visualTitle,
+          visualCourse,
+          visualMeta
+        );
+        visual.append(visualContent);
+        card.append(mainPanel, visual);
+
+        courseSelect.addEventListener("change", () => {
+          visualTitle.textContent = courseName(courseSelect.value);
+          visualCourse.textContent = "Everything you need for this degree, in one place.";
+        });
+
+        if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          card.addEventListener("pointermove", event => {
+            const bounds = card.getBoundingClientRect();
+            const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+            const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+            card.style.transform = `rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg) translateY(-2px)`;
+          });
+          card.addEventListener("pointerleave", () => {
+            card.style.transform = "";
+          });
+        }
+
+        const wrapper = el("div", { className: "selection-shell" }, [card]);
+        main.replaceChildren(wrapper);
+      }
+
+      function renderNavigation() {
+        navWrap.classList.remove("hidden");
+        switchButton.classList.remove("hidden");
+        updateRepButtons();
+        switchButton.textContent = "Change year / semester";
+        coursePill.textContent = `${courseName(currentCourseId())} · ${selection.year} · ${selection.semester}`;
+        nav.replaceChildren();
+        for (const item of NAV_ITEMS) {
+          const button = el("button", {
+            text: item.label, type: "button",
+            className: activePage === item.id ? "active" : "",
+            attributes: { "aria-current": activePage === item.id ? "page" : "false" }
+          });
+          button.addEventListener("click", () => { activePage = item.id; render(); });
+          nav.append(button);
+        }
+      }
+
+      function heading(title, description) {
+        const wrapper = el("div", { className: "page-heading" });
+        const copy = el("div");
+        copy.append(el("p", { className: "eyebrow", text: "MMU · FOST" }));
+        copy.append(el("h2", { text: title }));
+        copy.append(el("p", { className: "subtitle", text: description }));
+        wrapper.append(copy);
+        return wrapper;
+      }
+
+      function emptyState(message, details) {
+        const panel = el("section", { className: "empty card" });
+        panel.append(el("div", { className: "empty-mark", text: "＋" }));
+        panel.append(el("h3", { text: message }));
+        panel.append(el("p", { text: details }));
+        return panel;
+      }
+
+      function renderRepLogin() {
+        navWrap.classList.add("hidden");
+        switchButton.classList.add("hidden");
+        updateRepButtons();
+        main.replaceChildren(heading("Class representative sign in", "Manage the timetable and venue details for your assigned FOST course."));
+
+        if (repProfile) {
+          const card = el("section", { className: "rep-login-card card" });
+          card.append(
+            el("span", { className: "unit-chip", text: "Assigned class representative" }),
+            el("h3", { text: courseName(repProfile.course_id) }),
+            el("p", { className: "subtitle", text: "Your account can add schedule and venue records only for this course." })
+          );
+          const actions = el("div", { className: "feature-actions" });
+          for (const [page, label] of [["schedule", "Add scheduled classes"], ["venues", "Update venues"]]) {
+            const button = el("button", { className: "button", text: label, type: "button" });
+            button.addEventListener("click", async () => {
+              activePage = page;
+              if (!selection || selection.courseId !== repProfile.course_id) {
+                selection = {
+                  courseId: repProfile.course_id,
+                  year: selection?.year || "Year 1",
+                  semester: selection?.semester || "Semester 1"
+                };
+                try {
+                  localStorage.setItem(PREFERENCE_KEY, JSON.stringify(selection));
+                } catch (error) {
+                  console.error("Could not save the representative course selection.", error);
+                }
+              }
+              await render();
+            });
+            actions.append(button);
+          }
+          card.append(actions);
+          main.append(card);
+          return;
+        }
+
+        const card = el("section", { className: "rep-login-card card" });
+        card.append(
+          el("p", { className: "eyebrow", text: "Authorized representatives only" }),
+          el("h3", { text: "Sign in to your course workspace" }),
+          el("p", { className: "subtitle", text: "Use the individual email and password assigned by your portal administrator. Student browsing remains open without sign-in." })
+        );
+        const form = el("form", { className: "rep-login-form" });
+        const email = el("input", {
+          className: "field", type: "email", name: "email",
+          attributes: { autocomplete: "username", required: "", placeholder: "Representative email", "aria-label": "Representative email" }
+        });
+        const password = el("input", {
+          className: "field", type: "password", name: "password",
+          attributes: { autocomplete: "current-password", required: "", placeholder: "Password", "aria-label": "Password" }
+        });
+        const status = el("p", { className: "rep-status", attributes: { "aria-live": "polite" } });
+        if (repLoginError) status.textContent = repLoginError;
+        const submit = el("button", { className: "button", text: "Sign in", type: "submit" });
+        form.append(email, password, status, submit);
+        form.addEventListener("submit", event => {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          void signInClassRep(email.value.trim(), password.value, status, submit);
+        });
+        const browseButton = el("button", {
+          className: "button secondary",
+          text: "Continue browsing without signing in",
+          type: "button"
+        });
+        browseButton.addEventListener("click", async () => {
+          activePage = "home";
+          await render();
+        });
+        card.append(form, el("p", {
+          className: "rep-login-note",
+          text: "If you need a representative account, contact the portal administrator. Rep access is restricted to the course assigned to your account."
+        }), browseButton);
+        main.append(card);
+      }
+
+      function repFormField(labelText, name, type, options = {}) {
+        const field = el("div", { className: `form-field${options.full ? " full" : ""}` });
+        const inputId = `rep-${name}`;
+        field.append(el("label", { text: labelText, attributes: { for: inputId } }));
+        const control = el(type === "select" ? "select" : "input", {
+          className: "field",
+          type: type === "select" ? undefined : type,
+          name,
+          id: inputId,
+          attributes: options.required === false ? {} : { required: "" }
+        });
+        if (type === "select") {
+          for (const option of options.options || []) {
+            control.append(el("option", { text: option.text || option, value: option.value || option }));
+          }
+        } else if (options.placeholder) {
+          control.setAttribute("placeholder", options.placeholder);
+        }
+        if (options.maxlength) control.setAttribute("maxlength", options.maxlength);
+        field.append(control);
+        return { field, control };
+      }
+
+      async function submitRepRecord(table, record, status, submitButton) {
+        if (!repOwnsCurrentCourse()) {
+          status.textContent = "This representative account is not assigned to the selected course.";
+          return;
+        }
+        submitButton.disabled = true;
+        status.textContent = "Saving…";
+        const payload = {
+          ...record,
+          course_id: repProfile.course_id,
+          study_year: Number(selection.year.replace("Year ", "")),
+          semester: Number(selection.semester.replace("Semester ", ""))
+        };
+        try {
+          const { error } = await supabaseClient.from(table).insert(payload);
+          if (error) throw error;
+          showToast("Course information saved.");
+          await render();
+        } catch (error) {
+          console.error(`Could not add a record to ${table}.`, error);
+          status.textContent = error.message || "Could not save this record. Please try again.";
+          showToast(status.textContent, true);
+        } finally {
+          submitButton.disabled = false;
+        }
+      }
+
+      function repCourseScopeNotice() {
+        if (!repProfile || repOwnsCurrentCourse()) return null;
+        const notice = el("section", { className: "security-note rep-scope-notice" });
+        notice.append(el("strong", { text: `Your representative access is assigned to ${courseName(repProfile.course_id)}.` }));
+        notice.append(el("span", { text: " Switch to your assigned course to add or manage its information." }));
+        return notice;
+      }
+
+      function createRepScheduleForm() {
+        if (!repProfile) return null;
+        const scopeNotice = repCourseScopeNotice();
+        if (scopeNotice) return scopeNotice;
+
+        const panel = el("section", { className: "rep-panel card" });
+        panel.append(
+          el("div", { className: "rep-scope", text: `Editing ${courseName(repProfile.course_id)}` }),
+          el("h3", { text: "Add a scheduled class" }),
+          el("p", { text: `This entry will be published for ${selection.year} · ${selection.semester}.` })
+        );
+        const form = el("form", { className: "rep-form" });
+        const day = repFormField("Day", "day", "select", { options: DAYS });
+        const start = repFormField("Start time", "startsAt", "time");
+        const end = repFormField("End time", "endsAt", "time");
+        const unitCode = repFormField("Unit code", "unitCode", "text", { placeholder: "e.g. MAT 210", maxlength: "32" });
+        const unitName = repFormField("Unit name", "unitName", "text", { placeholder: "Unit title", maxlength: "120" });
+        const lecturer = repFormField("Lecturer", "lecturer", "text", { placeholder: "Lecturer name", maxlength: "120" });
+        const venue = repFormField("Venue", "venue", "text", { placeholder: "Room or lab", maxlength: "120" });
+        const status = el("p", { className: "rep-status full", attributes: { "aria-live": "polite" } });
+        const submit = el("button", { className: "button", text: "Add class", type: "submit" });
+        form.append(day.field, start.field, end.field, unitCode.field, unitName.field, lecturer.field, venue.field, status, submit);
+        form.addEventListener("submit", event => {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          if (start.control.value >= end.control.value) {
+            status.textContent = "End time must be later than start time.";
+            end.control.focus();
+            return;
+          }
+          void submitRepRecord("scheduled_classes", {
+            day: day.control.value,
+            starts_at: start.control.value,
+            ends_at: end.control.value,
+            unit_code: unitCode.control.value.trim(),
+            unit_name: unitName.control.value.trim(),
+            lecturer: lecturer.control.value.trim(),
+            venue: venue.control.value.trim()
+          }, status, submit);
+        });
+        panel.append(form);
+        return panel;
+      }
+
+      function createRepVenueForm() {
+        if (!repProfile) return null;
+        const scopeNotice = repCourseScopeNotice();
+        if (scopeNotice) return scopeNotice;
+
+        const panel = el("section", { className: "rep-panel card" });
+        panel.append(
+          el("div", { className: "rep-scope", text: `Editing ${courseName(repProfile.course_id)}` }),
+          el("h3", { text: "Add or update a unit venue" }),
+          el("p", { text: `This venue will be published for ${selection.year} · ${selection.semester}.` })
+        );
+        const form = el("form", { className: "rep-form" });
+        const unitCode = repFormField("Unit code", "unitCode", "text", { placeholder: "e.g. PHY 220", maxlength: "32" });
+        const venue = repFormField("Venue", "venue", "text", { placeholder: "Room or lab", maxlength: "120" });
+        const note = repFormField("Note (optional)", "note", "text", { placeholder: "e.g. Moved to Lab 2", maxlength: "240", required: false });
+        const status = el("p", { className: "rep-status full", attributes: { "aria-live": "polite" } });
+        const submit = el("button", { className: "button", text: "Add venue", type: "submit" });
+        form.append(unitCode.field, venue.field, note.field, status, submit);
+        form.addEventListener("submit", event => {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          void submitRepRecord("unit_venues", {
+            unit_code: unitCode.control.value.trim(),
+            venue: venue.control.value.trim(),
+            note: note.control.value.trim()
+          }, status, submit);
+        });
+        panel.append(form);
+        return panel;
+      }
+
+      function publicContentUnavailable() {
+        if (!portalContentError) return false;
+        main.append(emptyState("Public content could not be loaded", portalContentError));
+        return true;
+      }
+
+      function featureCard(category, title, description, courseId, date) {
+        const card = el("article", { className: "feature-card card" });
+        const meta = el("div", { className: "feature-meta" });
+        meta.append(
+          el("span", { className: "unit-chip", text: category }),
+          el("span", { text: courseId && COURSES.some(course => course.id === courseId) ? courseName(courseId) : "All FOST courses" })
+        );
+        if (date) meta.append(el("span", { text: formatDate(date) }));
+        card.append(meta, el("h3", { text: title || "Untitled" }));
+        if (description) card.append(el("p", { text: description }));
+        return card;
+      }
+
+      function safeExternalUrl(value) {
+        if (!value) return "";
+        try {
+          const url = new URL(value, window.location.origin);
+          return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+        } catch (error) {
+          console.error("Could not parse a public content link.", error);
+          return "";
+        }
+      }
+
+      function renderPublicList(key, title, description, emptyTitle, emptyDescription, cardForRecord, compare) {
+        main.replaceChildren(heading(title, description));
+        if (publicContentUnavailable()) return;
+        const records = publicContent(key).slice().sort(compare);
+        if (!records.length) {
+          main.append(emptyState(emptyTitle, emptyDescription));
+          return;
+        }
+        const grid = el("div", { className: "feature-grid" });
+        for (const record of records) grid.append(cardForRecord(record));
+        main.append(grid);
+      }
+
+      function renderAnnouncements() {
+        renderPublicList(
+          "announcements",
+          "Faculty announcements",
+          "Official notices for FOST students across the six degree courses.",
+          "No announcements posted",
+          "Faculty notices will appear here when added to portal-content.json.",
+          record => {
+            const card = featureCard("Announcement", record.title, record.body, record.courseId, record.date);
+            const link = safeExternalUrl(record.url);
+            if (link) {
+              const actions = el("div", { className: "feature-actions" });
+              actions.append(el("a", {
+                text: record.linkLabel || "More information",
+                href: link,
+                target: "_blank",
+                rel: "noopener noreferrer"
+              }));
+              card.append(actions);
+            } else if (record.url) {
+              card.append(el("p", { text: "This notice has an invalid link." }));
+            }
+            return card;
+          },
+          (a, b) => (b.date || "").localeCompare(a.date || "")
+        );
+      }
+
+      function renderCalendar() {
+        renderPublicList(
+          "events",
+          "FOST faculty calendar",
+          "Faculty events and important dates for all courses.",
+          "No events scheduled",
+          "Faculty events will appear here when added to portal-content.json.",
+          record => {
+            const card = featureCard("Faculty event", record.title, record.description, record.courseId, record.date);
+            const details = [];
+            if (record.startTime) details.push(record.endTime ? `${record.startTime}–${record.endTime}` : record.startTime);
+            if (record.location) details.push(record.location);
+            if (details.length) card.append(el("p", { text: details.join(" · ") }));
+            return card;
+          },
+          (a, b) => (a.date || "").localeCompare(b.date || "")
+        );
+      }
+
+      function renderDeadlines() {
+        renderPublicList(
+          "deadlines",
+          "Assignment and exam deadlines",
+          "Keep track of upcoming assignment submissions and examinations.",
+          "No deadlines posted",
+          "Deadlines will appear here when added to portal-content.json.",
+          record => {
+            const card = featureCard("Deadline", record.title, record.description, record.courseId, record.dueDate);
+            const dueTime = record.dueDate ? Date.parse(`${record.dueDate}T00:00:00Z`) : Number.NaN;
+            if (Number.isFinite(dueTime)) {
+              const now = new Date();
+              const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+              const daysRemaining = Math.round((dueTime - today) / 86400000);
+              const status = daysRemaining < 0
+                ? "Past due"
+                : daysRemaining === 0
+                  ? "Due today"
+                  : daysRemaining === 1
+                    ? "Due tomorrow"
+                    : `Due in ${daysRemaining} days`;
+              card.append(el("span", {
+                className: `unit-chip${daysRemaining >= 0 && daysRemaining <= 3 ? " deadline-soon" : ""}`,
+                text: status
+              }));
+            }
+            return card;
+          },
+          (a, b) => (a.dueDate || "").localeCompare(b.dueDate || "")
+        );
+      }
+
+      function renderResources() {
+        renderPublicList(
+          "resources",
+          "Course resources",
+          "Useful learning links and downloads shared for FOST courses.",
+          "No course resources posted",
+          "Resources will appear here when added to portal-content.json.",
+          record => {
+            const card = featureCard(record.category || "Resource", record.title, record.description, record.courseId);
+            if (record.unitCode) card.append(el("p", { text: `Unit: ${record.unitCode}` }));
+            if (record.year || record.semester) {
+              card.append(el("p", { text: [record.year, record.semester].filter(Boolean).join(" · ") }));
+            }
+            const link = safeExternalUrl(record.url);
+            if (link) {
+              card.append(el("div", { className: "feature-actions" }, [
+                el("a", { text: record.linkLabel || "Open resource ↗", href: link, target: "_blank", rel: "noopener noreferrer" })
+              ]));
+            } else if (record.url) {
+              card.append(el("p", { text: "This resource has an invalid link." }));
+            }
+            return card;
+          },
+          (a, b) => (a.title || "").localeCompare(b.title || "")
+        );
+      }
+
+      function appendRepContact(container, label, person) {
+        const section = el("div", { className: "rep-contact" });
+        section.append(el("strong", { text: label }));
+        if (!person?.name && !person?.phone) {
+          section.append(el("p", { text: "Contact details to be added." }));
+          container.append(section);
+          return;
+        }
+        if (person.name) section.append(el("p", { text: person.name }));
+        if (person.phone) {
+          const phoneLink = safeTelephone(person.phone);
+          section.append(phoneLink
+            ? el("a", { text: person.phone, href: phoneLink })
+            : el("p", { text: person.phone }));
+        }
+        container.append(section);
+      }
+
+      function renderCourseReps() {
+        main.replaceChildren(heading(
+          "Course representatives",
+          "Find each course representative and their assistant reps. Phone numbers listed here are public."
+        ));
+        if (publicContentUnavailable()) return;
+        const contacts = publicContent("courseRepresentatives");
+        const grid = el("div", { className: "feature-grid" });
+        for (const course of COURSES) {
+          const entry = contacts.find(item => item.courseId === course.id);
+          const card = el("article", { className: "feature-card card" });
+          card.append(
+            el("span", { className: "unit-chip", text: "FOST degree course" }),
+            el("h3", { text: course.name })
+          );
+          appendRepContact(card, "Course representative", entry?.representative);
+          const assistants = Array.isArray(entry?.assistants) ? entry.assistants : [];
+          const assistantSection = el("div", { className: "rep-contact" });
+          assistantSection.append(el("strong", { text: "Assistant course representatives" }));
+          if (!assistants.length) {
+            assistantSection.append(el("p", { text: "Assistant details to be added." }));
+          } else {
+            const list = el("ul", { className: "rep-assistants" });
+            for (const assistant of assistants) {
+              const item = el("li");
+              item.append(document.createTextNode(assistant.name || "Name to be added"));
+              if (assistant.phone) {
+                item.append(document.createTextNode(" · "));
+                const phoneLink = safeTelephone(assistant.phone);
+                item.append(phoneLink
+                  ? el("a", { text: assistant.phone, href: phoneLink })
+                  : document.createTextNode(assistant.phone));
+              }
+              list.append(item);
+            }
+            assistantSection.append(list);
+          }
+          card.append(assistantSection);
+          grid.append(card);
+        }
+        main.append(grid);
+      }
+
+      function searchEntries() {
+        const entries = COURSES.map(course => ({
+          type: "Degree course",
+          title: course.name,
+          description: "Timetable, lecturers, notes, venues and course information.",
+          courseId: course.id
+        }));
+        for (const [key, type, bodyKey, dateKey] of [
+          ["announcements", "Announcement", "body", "date"],
+          ["events", "Faculty event", "description", "date"],
+          ["deadlines", "Deadline", "description", "dueDate"],
+          ["resources", "Course resource", "description", ""]
+        ]) {
+          for (const item of publicContent(key)) {
+            entries.push({
+              type,
+              title: item.title || "",
+              description: [item[bodyKey], item.unitCode, item.location].filter(Boolean).join(" · "),
+              courseId: item.courseId || "",
+              date: dateKey ? item[dateKey] || "" : ""
+            });
+          }
+        }
+        for (const entry of publicContent("courseRepresentatives")) {
+          if (entry.representative?.name) {
+            entries.push({
+              type: "Course representative",
+              title: entry.representative.name,
+              description: entry.representative.phone || "",
+              courseId: entry.courseId
+            });
+          }
+          for (const assistant of Array.isArray(entry.assistants) ? entry.assistants : []) {
+            if (assistant.name) {
+              entries.push({
+                type: "Assistant course representative",
+                title: assistant.name,
+                description: assistant.phone || "",
+                courseId: entry.courseId
+              });
+            }
+          }
+        }
+        for (const [key, type, titleKey, bodyKeys] of [
+          ["classes", "Scheduled class", "unitName", ["unitCode", "day", "start", "venue", "lecturer"]],
+          ["lecturers", "Lecturer", "name", ["department", "units", "phone", "email"]],
+          ["notes", "PDF / note", "title", ["unitCode", "year", "semester"]],
+          ["venues", "Unit venue", "venue", ["unitCode", "note"]]
+        ]) {
+          for (const item of data[key]) {
+            if (item.courseId !== currentCourseId()) continue;
+            entries.push({
+              type,
+              title: item[titleKey] || "",
+              description: bodyKeys.map(field => item[field]).filter(Boolean).join(" · "),
+              courseId: item.courseId
+            });
+          }
+        }
+        return entries;
+      }
+
+      function renderSearch() {
+        main.replaceChildren(heading(
+          "Search the FOST portal",
+          "Search all degree courses, faculty updates, deadlines, resources and published rep contacts."
+        ));
+        const toolbar = el("div", { className: "toolbar feature-toolbar" });
+        const input = el("input", {
+          className: "search",
+          type: "search",
+          attributes: {
+            placeholder: "Search courses and portal content",
+            "aria-label": "Search courses and portal content",
+            autocomplete: "off"
+          }
+        });
+        toolbar.append(input);
+        main.append(toolbar);
+        const results = el("div", { className: "search-results", attributes: { "aria-live": "polite" } });
+        main.append(results);
+        const updateResults = () => {
+          const term = input.value.trim().toLocaleLowerCase();
+          results.replaceChildren();
+          if (portalContentError) {
+            results.append(emptyState("Public content could not be loaded", portalContentError));
+            return;
+          }
+          if (term.length < 2) {
+            results.append(emptyState("Search across FOST", "Enter at least two characters to find a course or shared portal information."));
+            return;
+          }
+          const matches = searchEntries().filter(item =>
+            `${item.type} ${item.title} ${item.description} ${item.courseId ? courseName(item.courseId) : "All FOST courses"} ${item.date || ""}`
+              .toLocaleLowerCase()
+              .includes(term)
+          );
+          if (!matches.length) {
+            results.append(emptyState("No matching results", "Try another course name, unit code, keyword or contact name."));
+            return;
+          }
+          for (const item of matches.slice(0, 50)) {
+            const card = el("article", { className: "search-result card" });
+            card.append(
+              el("span", { className: "unit-chip", text: item.type }),
+              el("h3", { text: item.title }),
+              el("p", { text: item.description || courseName(item.courseId) })
+            );
+            if (item.courseId && COURSES.some(course => course.id === item.courseId)) {
+              card.append(el("button", {
+                className: "button secondary small",
+                text: `Open ${courseName(item.courseId)}`,
+                type: "button"
+              }));
+              card.querySelector("button").addEventListener("click", () => {
+                void setSelection(item.courseId, selection.year, selection.semester);
+              });
+            }
+            results.append(card);
+          }
+        };
+        input.addEventListener("input", updateResults);
+        updateResults();
+      }
+
+      function renderHome() {
+        const heroCopy = el("div", { className: "home-hero-copy" });
+        heroCopy.append(
+          el("p", { className: "home-hero-kicker", text: "MMU · Faculty of Science and Technology" }),
+          el("h2", { text: "One faculty. Six pathways. Endless possibilities." }),
+          el("p", { text: "Your FOST student hub for course schedules, lecturers, learning resources and faculty updates." }),
+          el("span", { className: "home-course-badge", text: `${courseName(currentCourseId())} · ${selection.year} · ${selection.semester}` })
+        );
+        const resourceButton = el("button", {
+          className: "button home-primary-button",
+          text: "Explore course resources →",
+          type: "button"
+        });
+        resourceButton.addEventListener("click", () => { activePage = "resources"; render(); });
+        heroCopy.append(resourceButton);
+        const heroArt = el("div", { className: "home-hero-art", attributes: { "aria-label": "Six science and technology degree pathways" } }, [
+          brandLogo("home-hero-logo"),
+          el("strong", { text: "Find your next idea" }),
+          el("p", { text: "Chemistry · Computing · Physics · Optics · Renewable energy" })
+        ]);
+        const hero = el("section", { className: "home-hero" }, [heroCopy, heroArt]);
+        const sectionHeading = el("div", { className: "home-section-heading" }, [
+          el("div", {}, [
+            el("h3", { text: "Your FOST toolkit" }),
+            el("p", { text: "Everything you need to stay informed and connected." })
+          ])
+        ]);
+        const links = [
+          ["announcements", "Announcements", "Read official faculty and course notices.", "01", "Stay informed"],
+          ["search", "Search", "Find courses and published FOST information.", "02", "Find information"],
+          ["calendar", "Faculty calendar", "See upcoming faculty events and important dates.", "03", "Plan ahead"],
+          ["deadlines", "Deadlines", "Check assignment and examination due dates.", "04", "Keep on track"],
+          ["resources", "Course resources", "Open learning links shared for each degree course.", "05", "Explore learning"],
+          ["course-reps", "Course representatives", "Find course reps and assistant rep contacts.", "06", "Connect with reps"]
+        ];
+        const grid = el("div", { className: "feature-grid home-grid" });
+        for (const [page, title, description, icon, prompt] of links) {
+          const link = el("a", {
+            className: "portal-link card",
+            href: `#${page}`,
+            attributes: { "aria-label": `${title}: ${description}` }
+          }, [
+            el("div", { className: "portal-link-top" }, [
+              el("span", { className: "portal-icon", text: icon, attributes: { "aria-hidden": "true" } }),
+              el("span", { className: "portal-arrow", text: "↗", attributes: { "aria-hidden": "true" } })
+            ]),
+            el("h3", { text: title }),
+            el("p", { text: description }),
+            el("span", { text: prompt })
+          ]);
+          link.addEventListener("click", event => {
+            event.preventDefault();
+            activePage = page;
+            render();
+          });
+          grid.append(link);
+        }
+        main.replaceChildren(hero, sectionHeading, grid);
+      }
+
+      function renderSchedule() {
+        main.replaceChildren(heading("Scheduled classes", `Weekly timetable for ${selection.year} · ${selection.semester}`));
+        const editor = createRepScheduleForm();
+        if (editor) main.append(editor);
+        const records = filtered("classes").slice().sort((a, b) =>
+          DAYS.indexOf(a.day) - DAYS.indexOf(b.day) || (a.start || "").localeCompare(b.start || "")
+        );
+        if (!records.length) {
+          main.append(emptyState("No classes posted yet", "A timetable for this year and semester has not been added yet."));
+          return;
+        }
+        const table = el("table");
+        const head = el("thead");
+        const headerRow = el("tr");
+        for (const label of ["Day", "Time", "Unit code", "Unit name", "Lecturer", "Venue"]) {
+          headerRow.append(el("th", { text: label }));
+        }
+        head.append(headerRow);
+        const body = el("tbody");
+        for (const item of records) {
+          const row = el("tr");
+          for (const value of [
+            item.day, `${item.start || ""}${item.end ? ` – ${item.end}` : ""}`, item.unitCode,
+            item.unitName, item.lecturer, item.venue
+          ]) row.append(el("td", { text: value || "—" }));
+          body.append(row);
+        }
+        table.append(head, body);
+        main.append(el("div", { className: "table-card card table-wrap" }, [table]));
+      }
+
+      function safeTelephone(phone) {
+        const digits = String(phone || "").replace(/[^\d+]/g, "");
+        return digits ? `tel:${digits}` : "";
+      }
+
+      function safeWhatsApp(phone) {
+        const digits = String(phone || "").replace(/\D/g, "");
+        return digits ? `https://wa.me/${digits}` : "";
+      }
+
+      function renderLecturers() {
+        main.replaceChildren(heading("Lecturers", `Lecturers and contact details for ${courseName(currentCourseId())}.`));
+        const records = filtered("lecturers");
+        if (!records.length) {
+          main.append(emptyState("No lecturers listed yet", "Lecturer details for this course have not been added yet."));
+          return;
+        }
+        const grid = el("div", { className: "grid" });
+        for (const item of records) {
+          const card = el("article", { className: "lecturer-card card" });
+          card.append(el("span", { className: "unit-chip", text: item.department || "Faculty of Science and Technology" }));
+          card.append(el("h3", { text: item.name }));
+          card.append(el("p", { text: `Units taught: ${item.units || "—"}` }));
+          const links = el("div", { className: "lecturer-links" });
+          if (item.phone) {
+            const tel = safeTelephone(item.phone);
+            const wa = safeWhatsApp(item.phone);
+            if (tel) links.append(el("a", { text: item.phone, href: tel }));
+            if (wa) links.append(el("a", { text: "WhatsApp", href: wa, target: "_blank", rel: "noopener noreferrer" }));
+          }
+          if (item.email) links.append(el("a", { text: item.email, href: `mailto:${item.email}` }));
+          if (links.childNodes.length) card.append(links);
+          grid.append(card);
+        }
+        main.append(grid);
+      }
+
+      function renderNotes() {
+        main.replaceChildren(heading("PDFs & notes", `Learning resources for ${selection.year} · ${selection.semester}.`));
+        const toolbar = el("div", { className: "toolbar" });
+        const search = el("input", {
+          className: "search", type: "search",
+          attributes: { placeholder: "Search by unit code or title", "aria-label": "Search notes by unit" }
+        });
+        const shareButton = el("button", { className: "button", text: "＋ Share notes or PDF", type: "button" });
+        toolbar.append(search, el("span", { className: "spacer" }), shareButton);
+
+        const sharePanel = el("section", { className: "note-share-panel card hidden", attributes: { "aria-labelledby": "noteShareTitle" } });
+        sharePanel.append(
+          el("h3", { text: "Share notes or a PDF", id: "noteShareTitle" }),
+          el("p", { className: "subtitle", text: "Choose a course PDF to submit. A reviewer will check it before it appears to students." })
+        );
+        const form = el("form", { className: "note-share-form" });
+        const titleField = el("div", { className: "form-field" });
+        titleField.append(
+          el("label", { text: "Resource title", attributes: { for: "noteShareName" } }),
+          el("input", {
+            className: "field", type: "text", name: "title", id: "noteShareName",
+            attributes: { maxlength: "120", placeholder: "e.g. Revision notes — electrochemistry", required: "" }
+          })
+        );
+        const unitField = el("div", { className: "form-field" });
+        unitField.append(
+          el("label", { text: "Unit code (optional)", attributes: { for: "noteShareUnit" } }),
+          el("input", {
+            className: "field", type: "text", name: "unitCode", id: "noteShareUnit",
+            attributes: { maxlength: "32", placeholder: "e.g. SCH 210" }
+          })
+        );
+        const fileField = el("div", { className: "form-field full" });
+        fileField.append(
+          el("label", { text: "PDF file (20 MB maximum)", attributes: { for: "noteShareFile" } }),
+          el("input", {
+            className: "field", type: "file", name: "file", id: "noteShareFile",
+            attributes: { accept: ".pdf,application/pdf", required: "" }
+          })
+        );
+        const rights = el("input", {
+          type: "checkbox", name: "rightsConfirmed", id: "noteShareRights",
+          attributes: { required: "" }
+        });
+        const rightsField = el("label", { className: "note-rights full", attributes: { for: "noteShareRights" } }, [
+          rights,
+          el("span", { text: "I have permission to share this material and it contains no private or personal information." })
+        ]);
+        const status = el("p", { className: "note-share-status full", attributes: { "aria-live": "polite" } });
+        const submit = el("button", { className: "button note-share-submit", text: "Submit for review", type: "submit" });
+        submit.disabled = !supabaseClient;
+        form.append(titleField, unitField, fileField, rightsField, status, submit);
+        form.addEventListener("submit", event => {
+          event.preventDefault();
+          submitSharedNote(form, status, submit);
+        });
+        sharePanel.append(form);
+        if (!supabaseClient) {
+          sharePanel.append(el("p", {
+            className: "security-note note-share-config",
+            text: "File sharing is not connected yet. The portal administrator must add the Supabase project URL and public key, then apply the note-sharing migration."
+          }));
+        }
+        shareButton.addEventListener("click", () => {
+          const opening = sharePanel.classList.contains("hidden");
+          sharePanel.classList.toggle("hidden");
+          shareButton.textContent = opening ? "Close sharing form" : "＋ Share notes or PDF";
+          if (opening) document.querySelector("#noteShareName").focus();
+        });
+        main.append(toolbar, sharePanel);
+
+        if (noteSharingError) {
+          main.append(el("p", {
+            className: "security-note note-share-error",
+            text: `Approved shared PDFs could not be loaded: ${noteSharingError}`
+          }));
+        }
+        const results = el("div", { className: "grid" });
+        const update = () => {
+          const records = filtered("notes", search.value.trim()).slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+          results.replaceChildren();
+          if (!records.length) {
+            results.append(emptyState(search.value.trim() ? "No matching notes" : "No notes posted yet",
+              search.value.trim() ? "Try another unit code or title." : "Share a PDF for review; approved notes will appear here for your course."));
+            return;
+          }
+          for (const item of records) {
+            const card = el("article", { className: "note-card card" });
+            if (item.unitCode) card.append(el("span", { className: "unit-chip", text: item.unitCode }));
+            card.append(el("h3", { text: item.title }));
+            card.append(el("p", { text: `Posted ${formatDate(item.date)}` }));
+            if (item.driveUrl) card.append(el("a", {
+              className: "button", text: "Open PDF ↗", href: item.driveUrl, target: "_blank", rel: "noopener noreferrer",
+              attributes: { "aria-label": `Open ${item.title} PDF in a new tab` }
+            }));
+            results.append(card);
+          }
+        };
+        search.addEventListener("input", update);
+        main.append(results);
+        update();
+      }
+
+      async function submitSharedNote(form, status, submitButton) {
+        if (!supabaseClient) {
+          status.textContent = "File sharing is not connected. Please contact the portal administrator.";
+          return;
+        }
+        const title = form.elements.title.value.trim();
+        const unitCode = form.elements.unitCode.value.trim();
+        const file = form.elements.file.files[0];
+        if (!file || !file.name.toLowerCase().endsWith(".pdf") ||
+            (file.type && file.type !== "application/pdf")) {
+          status.textContent = "Choose a valid PDF file.";
+          return;
+        }
+        if (!file.size || file.size > MAX_NOTE_PDF_BYTES) {
+          status.textContent = "The PDF must be 20 MB or smaller.";
+          return;
+        }
+        if (await file.slice(0, 5).text() !== "%PDF-") {
+          status.textContent = "This file does not appear to be a valid PDF.";
+          return;
+        }
+        if (!form.elements.rightsConfirmed.checked) {
+          status.textContent = "Confirm that you have permission to share this file.";
+          return;
+        }
+        const id = globalThis.crypto?.randomUUID?.();
+        if (!id) {
+          status.textContent = "Secure file sharing is unavailable in this browser.";
+          return;
+        }
+
+        const filePath = `${currentCourseId()}/${id}.pdf`;
+        submitButton.disabled = true;
+        status.textContent = "Uploading your PDF for review…";
+        try {
+          const { error: uploadError } = await supabaseClient.storage
+            .from(NOTE_SUBMISSIONS_BUCKET)
+            .upload(filePath, file, { contentType: "application/pdf", upsert: false });
+          if (uploadError) throw uploadError;
+
+          const { error: recordError } = await supabaseClient.from("course_note_submissions").insert({
+            id,
+            course_id: currentCourseId(),
+            study_year: Number(selection.year.replace("Year ", "")),
+            semester: Number(selection.semester.replace("Semester ", "")),
+            unit_code: unitCode,
+            title,
+            original_filename: file.name.slice(0, 180),
+            file_path: filePath,
+            rights_confirmed: true
+          });
+          if (recordError) {
+            console.error("PDF uploaded but its review record could not be saved.", { filePath, error: recordError });
+            throw new Error(`The PDF uploaded, but it could not be added to the review queue. Contact the portal administrator and provide reference ${id}.`);
+          }
+          form.reset();
+          status.textContent = "Thank you. Your PDF is awaiting review and will appear here after approval.";
+          showToast("PDF submitted for review.");
+        } catch (error) {
+          console.error("Could not submit the PDF for review.", error);
+          status.textContent = error.message || "Could not submit the PDF for review. Please try again.";
+          showToast(status.textContent, true);
+        } finally {
+          submitButton.disabled = false;
+        }
+      }
+
+      function renderVenues() {
+        main.replaceChildren(heading("Venues", `Current unit venues for ${selection.year} · ${selection.semester}.`));
+        const editor = createRepVenueForm();
+        if (editor) main.append(editor);
+        const records = filtered("venues");
+        if (!records.length) {
+          main.append(emptyState("No venues posted yet", "Venue details for this year and semester have not been added yet."));
+          return;
+        }
+        const grid = el("div", { className: "grid" });
+        for (const item of records) {
+          const card = el("article", { className: "venue-card card" });
+          card.append(el("span", { className: "unit-chip", text: item.unitCode }));
+          card.append(el("p", { className: "venue-name", text: item.venue }));
+          if (item.note) card.append(el("p", { text: item.note }));
+          grid.append(card);
+        }
+        main.append(grid);
+      }
+
+      async function render() {
+        const thisRender = ++renderVersion;
+        if (activePage === "rep-login") {
+          renderRepLogin();
+          return;
+        }
+        if (!selection) {
+          renderSelection();
+          return;
+        }
+        renderNavigation();
+        main.replaceChildren(el("section", { className: "empty card" }, [
+          el("h3", { text: "Loading course data…" })
+        ]));
+        try {
+          data = await loadPortalData();
+        } catch (error) {
+          console.error("Could not load Supabase course data.", error);
+          if (thisRender !== renderVersion) return;
+          main.replaceChildren(emptyState("Could not load portal data", error.message || "Check Supabase connection, table policies and project configuration."));
+          return;
+        }
+        if (thisRender !== renderVersion) return;
+        switch (activePage) {
+          case "home": renderHome(); break;
+          case "announcements": renderAnnouncements(); break;
+          case "search": renderSearch(); break;
+          case "calendar": renderCalendar(); break;
+          case "deadlines": renderDeadlines(); break;
+          case "resources": renderResources(); break;
+          case "course-reps": renderCourseReps(); break;
+          case "lecturers": renderLecturers(); break;
+          case "notes": renderNotes(); break;
+          case "venues": renderVenues(); break;
+          default: renderSchedule();
+        }
+      }
+
+      switchButton.addEventListener("click", () => {
+        selection = null;
+        renderSelection();
+      });
+
+      repButton.addEventListener("click", async () => {
+        if (!repProfile) {
+          activePage = "rep-login";
+          repLoginError = "";
+          await render();
+          return;
+        }
+        if (selection?.courseId !== repProfile.course_id) {
+          selection = {
+            courseId: repProfile.course_id,
+            year: selection?.year || "Year 1",
+            semester: selection?.semester || "Semester 1"
+          };
+          try {
+            localStorage.setItem(PREFERENCE_KEY, JSON.stringify(selection));
+          } catch (error) {
+            console.error("Could not save the representative course selection.", error);
+          }
+        }
+        activePage = "schedule";
+        await render();
+      });
+      repSignOutButton.addEventListener("click", () => { void signOutClassRep(); });
+
+      function installPremiumInteractions() {
+        if (window.matchMedia("(pointer: coarse)").matches) return;
+
+        let glow = document.querySelector(".cursor-glow");
+        if (!glow) {
+          glow = el("div", { className: "cursor-glow" });
+          document.body.append(glow);
+        }
+        window.addEventListener("pointermove", event => {
+          glow.style.left = `${event.clientX}px`;
+          glow.style.top = `${event.clientY}px`;
+          glow.style.opacity = "1";
+        }, { passive: true });
+        document.documentElement.addEventListener("mouseleave", () => {
+          glow.style.opacity = "0";
+        });
+      }
+
+      function revealNewContent() {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const targets = main.querySelectorAll(".card, .feature-card, .selection-card-main, .selection-visual");
+        if (reducedMotion) {
+          targets.forEach(target => target.classList.remove("reveal-ready"));
+          return;
+        }
+
+        for (const target of targets) {
+          if (target.classList.contains("is-visible")) continue;
+          target.classList.add("reveal-ready");
+        }
+        requestAnimationFrame(() => {
+          for (const target of targets) {
+            target.classList.add("is-visible");
+          }
+        });
+      }
+
+      function installCardTilt() {
+        if (!window.matchMedia("(pointer: fine)").matches ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const cards = main.querySelectorAll(".portal-link, .feature-card, .lecturer-card, .note-card, .venue-card");
+        for (const card of cards) {
+          if (card.dataset.tiltEnabled) continue;
+          card.dataset.tiltEnabled = "true";
+          card.addEventListener("pointermove", event => {
+            const bounds = card.getBoundingClientRect();
+            const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+            const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+            card.style.transform = `translateY(-5px) perspective(900px) rotateX(${(-y * 2).toFixed(2)}deg) rotateY(${(x * 3).toFixed(2)}deg)`;
+          });
+          card.addEventListener("pointerleave", () => {
+            card.style.transform = "";
+          });
+        }
+      }
+
+      const contentObserver = new MutationObserver(() => {
+        revealNewContent();
+        installCardTilt();
+      });
+      contentObserver.observe(main, { childList: true, subtree: true });
+
+      function animateCourseSelectionVisual() {
+        const visual = main.querySelector(".selection-visual");
+        if (!visual) return;
+        visual.classList.remove("course-swap");
+        requestAnimationFrame(() => visual.classList.add("course-swap"));
+      }
+
+      main.addEventListener("change", event => {
+        if (event.target?.name === "courseId") {
+          animateCourseSelectionVisual();
+        }
+      });
+
+      installPremiumInteractions();
+
+      async function initializePortal() {
+        try {
+          portalContent = await loadPortalContent();
+        } catch (error) {
+          console.error("Could not load public faculty content.", error);
+          portalContentError = error.message || "Could not load portal-content.json.";
+        }
+        try {
+          await restoreRepSession();
+        } catch (error) {
+          console.error("Could not restore a class representative session.", error);
+          showToast("Could not restore the representative session. Sign in again.", true);
+        }
+        await render();
+      }
+
+      initializePortal();
+    })();
+  </script>
+</body>
+</html>
